@@ -77,7 +77,7 @@ Default CORS origins match the local dashboard. It is a browser policy, and the 
 
 ## Deployment boundaries
 
-Compose publishes ports on loopback. Set SEED_DEMO_DATA=false to skip initial records for a fresh database. Externally sourced records and independently provided telemetry should retain their own provenance.
+Compose publishes ports on loopback. Set an alphanumeric deployment-local database password before starting it, for example `export ORBITSTACK_DB_PASSWORD="$(openssl rand -hex 24)"`. Set SEED_DEMO_DATA=false to skip initial records for a fresh database. Externally sourced records and independently provided telemetry should retain their own provenance.
 
 ## Known limitations
 
