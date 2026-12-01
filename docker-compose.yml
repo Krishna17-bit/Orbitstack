@@ -6,10 +6,10 @@ services:
     container_name: orbitstack-db
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: orbitstack_secure_db_pass
+      POSTGRES_PASSWORD: "${ORBITSTACK_DB_PASSWORD:?Set ORBITSTACK_DB_PASSWORD}"
       POSTGRES_DB: orbitstack
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -24,10 +24,10 @@ services:
       dockerfile: Dockerfile
     container_name: orbitstack-backend
     environment:
-      - DATABASE_URL=postgresql://postgres:orbitstack_secure_db_pass@db:5432/orbitstack
+      - DATABASE_URL=postgresql+psycopg://postgres:${ORBITSTACK_DB_PASSWORD:?Set ORBITSTACK_DB_PASSWORD}@db:5432/orbitstack
       - PROJECT_NAME=OrbitStack Reliability Core
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     depends_on:
       db:
         condition: service_healthy
@@ -38,7 +38,7 @@ services:
       dockerfile: Dockerfile
     container_name: orbitstack-frontend
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     environment:
       - NEXT_PUBLIC_API_URL=http://localhost:8000
     depends_on:

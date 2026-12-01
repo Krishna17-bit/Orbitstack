@@ -3,6 +3,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from app.core.database import Base
 from app.models.models import Node, TelemetryLog, MLPrediction
+from app.services import ml_training, predictive_ml
 from app.services.predictive_ml import train_models, predict_failures, risk_rank_nodes
 
 @pytest.fixture(name="db_session")
@@ -30,7 +31,9 @@ def fixture_db_session():
     finally:
         db.close()
 
-def test_ml_training_and_inference(db_session):
+def test_ml_training_and_inference(db_session, tmp_path, monkeypatch):
+    monkeypatch.setattr(ml_training, "REGISTRY_DIR", str(tmp_path))
+    monkeypatch.setattr(predictive_ml, "REGISTRY_DIR", str(tmp_path))
     # Train models
     train_res = train_models(db_session)
     assert train_res["status"] == "success"
